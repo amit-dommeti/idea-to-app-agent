@@ -8,9 +8,12 @@ export const example = {
   mvpFeatures: [
     {name: 'Save a rate card', days: 1},
     {name: 'Calculate a quote', days: 2},
-    {name: 'Share a proposal', days: 2},
-    {name: 'Collect a deposit', days: 2},
-    {name: 'Sync a calendar', days: 3}
+    {name: 'Share a proposal', days: 2, short: 'proposal sharing',
+      impact: 'Send the quote by hand and test a mock deposit. Time the pricing step separately.'},
+    {name: 'Collect a deposit', days: 2, short: 'deposits',
+      impact: 'Test quote speed and PDF delivery. Leave payment intent for a later pilot.'},
+    {name: 'Sync a calendar', days: 3, short: 'calendar sync',
+      impact: 'Check availability manually before quoting.'}
   ],
   techStack: ['HTML form for rates and hours', 'JavaScript for totals in cents', 'Browser print view for PDF proposals'],
   landingPageHeadline: 'Send the quote before you pack your camera.',

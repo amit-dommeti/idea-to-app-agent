@@ -86,3 +86,15 @@ li {padding:3px 0}
   .feature label {gap:8px}
   select {min-width:72px;padding:4px}
 }
+
+#decision:not(:empty) {margin-top:20px}
+#decision h3 {margin-bottom:10px;letter-spacing:-.015em}
+.choices {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.choices button {display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-start;text-align:left;gap:3px;background:#f6f7ff;border-color:#cfd2f4;padding:13px;overflow-wrap:anywhere}
+.choices button:hover,.choices button:focus-visible {background:var(--lavender);border-color:var(--accent)}
+.choices button strong {color:var(--accent);font-size:.98rem}
+.choices button span {font-size:.84rem;color:var(--sub)}
+.choices button span+span {font-weight:400;margin-top:2px}
+.resolved {border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:#e6f6ef;color:#215342;font-size:.88rem;overflow-wrap:anywhere}
+.resolved strong {display:block;margin-bottom:2px}
+.resolved button {color:#0e694c;border-color:#b4d4c6}

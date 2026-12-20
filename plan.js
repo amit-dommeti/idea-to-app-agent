@@ -34,15 +34,30 @@ export function schedule(items) {
 export function deferrals(items) {
   const needed = -schedule(items).balance;
   if (needed <= 0) return [];
-  const optional = items.slice(2).filter(item => item.selected).reverse();
+  const optional = items.map((item,index) => ({...item,index}))
+    .slice(2).filter(item => item.selected).reverse();
   const options = [];
   for (let mask = 1; mask < 2 ** optional.length && options.length < 2; mask++) {
     const cuts = optional.filter((_, i) => mask & (1 << i));
     const days = cuts.reduce((sum, f) => sum + f.days, 0);
     if (days < needed || cuts.some(f => days - f.days >= needed)) continue;
-    options.push({names:cuts.map(f => f.name), days});
+    options.push({indices:cuts.map(f => f.index), names:cuts.map(f => f.name), days});
   }
   return options;
+}
+
+// Select by position, not by title. Two generated features can share a name.
+// The UI drops this single undo snapshot on the next manual edit or new plan.
+export function previewCut(items, option) {
+  const previous = items.map(f => ({...f}));
+  const next = items.map((f,i) => option.indices.includes(i) ? {...f, selected:false} : {...f});
+  const cuts = option.indices.map(i => items[i]);
+  const title = cuts.map(f => f.short || '“' + f.name + '”').join(' + ');
+  let impact = cuts.map(f => f.impact).filter(Boolean).join(' ');
+  if (impact && next.slice(0,2).some(f => !f.selected)) {
+    impact = 'Restore the rate card and calculator before testing automated pricing.';
+  }
+  return {previous, next, title, impact, days:option.days};
 }
 
 export function status({balance, used}) {
@@ -53,7 +68,7 @@ export function status({balance, used}) {
 }
 
 // Export the same schedule that was reviewed, including the overflow.
-export function markdown(p, items, source) {
+export function markdown(p, items, source, decision) {
   const timeline = schedule(items);
   const text = value => value.replace(/\s+/g, ' ').trim().replace(/[\\`*_{}\[\]<>#~!|]/g, '\\$&');
   const bullets = entries => entries.map(x => '- ' + text(x)).join('\n') || 'None';
@@ -63,6 +78,7 @@ export function markdown(p, items, source) {
     '# ' + text(p.productSummary), text(source) + ' · Effort estimates are provisional.',
     '## First user', text(p.targetUser), '## Working hypothesis', text(p.whyNow),
     '## Pilot and decision rule', text(p.pilot),
+    ...(decision ? ['## Scope decision', text('Deferred ' + decision.title + ' to keep the day 7 pilot. ' + decision.impact)] : []),
     '## Selected', scope(true), '## Deferred', scope(false),
     '## Schedule', timeline.used + ' of 5 build days · ' + status(timeline),
     timeline.days.map((d, i) => (i+1) + '. ' + text(d.name)).join('\n'),
