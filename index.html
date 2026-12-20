@@ -47,8 +47,12 @@
         <section class="test">
           <div class="micro">Assumption to test</div>
           <p id="hypothesis"></p>
-          <h3>Pilot</h3>
+          <div class="pilot-head">
+            <h3>Pilot</h3>
+            <button id="run-pilot" type="button" hidden>Run mock pilot</button>
+          </div>
           <p id="pilot"></p>
+          <p id="pilot-summary" role="status" hidden></p>
         </section>
       </div>
       <div class="board">
@@ -77,6 +81,21 @@
       </div>
     </div>
   </main>
+  <dialog id="mock-pilot" aria-labelledby="pilot-title" aria-describedby="pilot-rule">
+    <div class="micro">Mock pilot · Fictional data</div>
+    <h2 id="pilot-title">Would you keep building?</h2>
+    <p id="pilot-rule">Three of five photographers must finish in under five minutes without correcting the math. Change a time or mark a math fix to test the rule.</p>
+    <div id="pilot-score" role="status"></div>
+    <div class="attempt labels" aria-hidden="true">
+      <span>#</span><span>Time</span><span>Math fix?</span><span>Result</span>
+    </div>
+    <div id="attempts"></div>
+    <p class="hint">Try changing attempt 3 to five minutes. The brief includes this simulation until you edit the plan or reload.</p>
+    <div class="pilot-actions">
+      <button id="restore-attempts" type="button">Reset attempts</button>
+      <button id="close-pilot" type="button" class="dark" autofocus>Done</button>
+    </div>
+  </dialog>
   <script type="module" src="./demo.js"></script>
 </body>
 </html>
