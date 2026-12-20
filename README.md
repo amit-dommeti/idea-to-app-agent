@@ -4,7 +4,7 @@
 
 [![A photographer’s quoting app scoped to five build days, with a pilot on day seven](docs/images/brief.jpg)](https://amit-dommeti.github.io/idea-to-app-agent/)
 
-**[Try the two-day tradeoff](https://amit-dommeti.github.io/idea-to-app-agent/?tour=1)** · [Run locally](docs/SETUP.md) · [Product decisions](docs/SHOWCASE.md) · [Scheduling logic](public/plan.js) · [Tests](tests/planner.test.js)
+**[Try the two-day tradeoff](https://amit-dommeti.github.io/idea-to-app-agent/?tour=1)** · [Run locally](docs/SETUP.md) · [Product decisions](docs/SHOWCASE.md) · [Scheduling logic](public/plan.js) · [Tests](tests/planner.test.js) · [Changelog](CHANGELOG.md)
 
 ## Which feature would you cut?
 
@@ -17,6 +17,12 @@ A photographer wants to calculate a quote, share a proposal and collect a deposi
 [![The same two days can buy a mock payment test or a proposal delivery test. The sample offers both cuts before making a change.](docs/images/scope-cuts.jpg)](https://amit-dommeti.github.io/idea-to-app-agent/?tour=1)
 
 To start with the original five-day scope, open the [baseline](https://amit-dommeti.github.io/idea-to-app-agent/). To try your own ideas, run `npm start` with Node 22 or newer and follow the [generation setup](docs/SETUP.md#optional-generation).
+
+## Try the pilot rule
+
+In the [sample](https://amit-dommeti.github.io/idea-to-app-agent/), choose **Run mock pilot**. Change attempt 3 from 4m 59s to 5m 00s. Only two of five now pass, so the recommendation flips to **Revise**. Clear the math fix on attempt 5 to reach three again.
+
+The exported brief labels these attempts as fictional. Editing scope or estimates clears the simulation so results stay tied to the plan you tested.
 
 ## Why I built it this way
 

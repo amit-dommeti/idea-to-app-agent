@@ -2,7 +2,7 @@ import {mkdir, readFile, copyFile, writeFile} from 'node:fs/promises';
 
 // Use an explicit allowlist so the demo never ships a provider or server config.
 await mkdir('dist', {recursive:true});
-for (const file of ['app.js','demo.js','example.js','plan.js','styles.css']) {
+for (const file of ['app.js','demo.js','example.js','plan.js','pilot.js','styles.css']) {
   await copyFile('public/' + file, 'dist/' + file);
 }
 const page = await readFile('public/index.html','utf8');

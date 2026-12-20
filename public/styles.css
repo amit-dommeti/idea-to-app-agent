@@ -43,7 +43,28 @@ textarea {resize:vertical;display:block;width:100%;margin:12px 0;background:#faf
 .test {background:#ebedff;border-color:#d9dcff;box-shadow:none;margin-top:16px}
 .test .micro {color:var(--accent)}
 .test p {margin-top:7px}
-.test h3 {margin-top:17px}
+.pilot-head,.pilot-actions {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+#run-pilot {padding:7px 11px;color:var(--accent);border-color:#c9cdfa}
+#run-pilot[hidden] {display:none}
+#run-pilot:disabled {cursor:default}
+#pilot-summary {font-size:.9rem;font-weight:600;color:var(--accent)}
+#mock-pilot {width:min(92%,470px);max-height:90dvh;padding:clamp(16px,4vw,26px);border:none;border-radius:18px;color:var(--ink);box-shadow:0 18px 90px #12173333}
+#mock-pilot::backdrop {background:#151d3659}
+#mock-pilot h2 {margin:8px 0}
+#pilot-rule,.hint {color:var(--sub);font-size:.93rem}
+#pilot-score {font-size:1.08rem;font-weight:650;border-radius:10px;padding:11px 14px;background:#e6f6ef;color:#0e694c;margin:16px 0 10px}
+#pilot-score.revise {background:#ffeae2;color:#9f351c}
+.attempt {display:grid;grid-template-columns:1.4rem 1.2fr 1fr 1fr;align-items:center;gap:5px;border-bottom:1px solid var(--line);padding:8px 0;font-size:.9rem}
+.attempt.labels,.hint {font-size:.84rem}
+.attempt.labels {color:var(--sub);font-weight:600}
+.attempt :nth-child(3) {justify-self:center}
+.attempt :last-child {justify-self:end}
+.attempt select {min-width:0;width:100%;max-width:110px;padding:7px 3px}
+.attempt input {margin:0;accent-color:var(--accent);height:20px;width:20px}
+.outcome {font-weight:600;color:#9f351c}
+.outcome.pass {color:#0e694c}
+.hint {margin-top:13px}
+#close-pilot {min-width:90px}
 .scopehead {gap:9px}
 #status {padding:5px 10px;white-space:nowrap;border-radius:99px;font-size:.84rem;font-weight:600;background:#e1f5ed;color:#0e694c}
 #status.danger {color:#9f351c;background:#ffeae2}

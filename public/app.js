@@ -1,7 +1,9 @@
+import { setupPilot } from './pilot.js';
 import { example } from './example.js';
 import { capacity, deferrals, markdown, previewCut, schedule, shortlist, status } from './plan.js';
 
 const byId = id => document.getElementById(id);
+const pilot = setupPilot(byId);
 const colors = ['#494bd6','#0c847c','#b34f27','#7854b2','#267197','#973e63'];
 let plan, items, source, decision;
 
@@ -29,6 +31,7 @@ function refresh() {
   }));
   byId('agenda').replaceChildren(...week.days.map(d => listEntry(d.name)));
   renderDecision(overflow);
+  pilot.reset(plan === example, items[0].selected && items[1].selected);
   byId('items').dispatchEvent(new Event('scopechange'));
 }
 
@@ -139,7 +142,7 @@ function sample() {
 byId('reset').onclick = sample;
 
 byId('export').onclick = () => {
-  const file = new Blob([markdown(plan, items, source, decision)], {type:'text/markdown;charset=utf-8'});
+  const file = new Blob([markdown(plan, items, source, decision) + pilot.report()], {type:'text/markdown;charset=utf-8'});
   const link = document.createElement('a');
   link.href = URL.createObjectURL(file);
   link.download = 'release-brief.md';
