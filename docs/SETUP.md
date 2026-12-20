@@ -1,77 +1,38 @@
-# Local Setup
+# Local setup
 
-This guide is for someone opening the repo for the first time and wanting the app running quickly.
+Use Node.js 22 or newer. Run these commands from the directory containing `package.json`.
 
-## 1. Install prerequisites
-
-- Install Node.js 20 or newer from [nodejs.org](https://nodejs.org/)
-- Confirm the install:
-
-```bash
-node -v
-npm -v
+```sh
+npm test
+npm start
 ```
 
-## 2. Install dependencies
+Open [127.0.0.1 on port 3000](http://127.0.0.1:3000). The sample and tests use built-in Node and browser features. Both work without installing the optional generation client.
 
-From the project folder:
+## Explore the sample
 
-```bash
-npm install
+- Select a feature to include it. Clear the selection to defer it. Change an estimate using the menu beside the feature.
+- Open **Daily plan** to inspect how the change affects dates. Hovering over a day in the strip shows its task.
+- **Export brief** saves the displayed plan to a Markdown file. Changes to the idea field affect the brief only after generation succeeds.
+- **Reset sample** restores the original scenario. Resetting or reloading discards the current edits.
+
+## Optional generation
+
+Install the runtime dependencies and make a local configuration file if you do not have one yet.
+
+```sh
+npm install --omit=dev
+cp -n .env.example .env
 ```
 
-## 3. Add environment variables
+Set `OPENAI_API_KEY` in `.env` on the server and restart `npm start`. Edit the sample idea and select **Generate brief**. The server sends your text to OpenAI and uses the configured account’s API allowance. Use fictional or nonconfidential material. A successful response replaces the current plan. Export changes first if you want to keep them.
 
-Copy the example file:
+The starting sample is hand-written. Generating its unchanged text reloads the sample without calling the API.
 
-```bash
-cp .env.example .env
-```
+## If something fails
 
-Then add your OpenAI API key:
-
-```env
-OPENAI_API_KEY=your_real_key_here
-```
-
-## 4. Start the app
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## 5. Test the product
-
-Paste a rough app idea like:
-
-```text
-A mobile app that helps freelancers turn client notes into polished proposals and scoped deliverables.
-```
-
-You should see:
-
-- a refined product summary
-- target user
-- why-now angle
-- MVP feature list
-- recommended stack
-- 7-day build plan
-- landing page headline
-- call to action
-
-## Common issues
-
-`429 insufficient_quota`
-
-- Your API key works, but your OpenAI API billing needs credits or a higher usage limit.
-
-`OPENAI_API_KEY is missing`
-
-- Make sure `.env` exists in the project root.
-- Restart the dev server after editing `.env`.
-
-`node: command not found`
-
-- Reinstall Node.js and open a fresh terminal window.
+| Symptom | Check |
+| --- | --- |
+| Port 3000 is busy | Run `PORT=3100 npm start` on macOS or Linux and open port 3100 instead. |
+| Generation unavailable | The static preview has no backend. Run the Node server with the key configured. |
+| A draft cannot be created | Check that dependencies are installed and the server account has API access. The last usable brief stays available. |

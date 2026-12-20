@@ -1,37 +1,19 @@
-# Deployment Guide
+# Deployment boundaries
 
-This project is ready to deploy on Vercel.
+## Sample-only hosting
 
-## Option 1: Vercel Dashboard
+Run `npm run build:demo` and publish the contents of `dist/` on a static host. All paths are relative. The sample uses a dedicated entry point for exploring the cost of deposits. The build excludes the generation client and server routes. No credential or package install is required.
 
-1. Push this repo to GitHub.
-2. Sign in to [Vercel](https://vercel.com/).
-3. Click `Add New...` then `Project`.
-4. Import the GitHub repository.
-5. Add the environment variable `OPENAI_API_KEY`.
-6. Deploy.
+## Hosted generation
 
-## Option 2: Vercel CLI
+The repository includes [a Vercel route](../api/generate.js) for `POST /api/generate`. A full deployment needs the repository root, its runtime dependencies, static files from `public/` and server-side environment configuration. Keep credentials out of static assets.
 
-```bash
-npm install -g vercel
-vercel
-```
+The endpoint accepts an idea in JSON, trims it and limits it to 1,600 characters. These checks do not control spending. Before enabling a paid key on a shared deployment, restrict endpoint access and set request limits and spending controls. This sample does not include accounts, metering or a rate limiter.
 
-During the setup:
+## Verification
 
-1. Link the project to your Vercel account
-2. Keep the default project settings
-3. Add `OPENAI_API_KEY`
-4. Redeploy if prompted
+1. With no key configured, load the sample, change an estimate and export the plan.
+2. Confirm that a missing key produces a clear unavailable state for new ideas, while the current plan remains usable.
+3. In a controlled environment with authorized access, try a fictional prompt and check that the response fits the brief, contains sensible effort estimates and proposes a measurable pilot.
 
-## After deploy
-
-Test the hosted app with a few different idea types:
-
-- consumer app
-- B2B tool
-- creator tool
-- student productivity idea
-
-Once it feels stable, add the live URL to the main README.
+The checked-in tests exercise the generation contract through a stub. A hosted deployment and a live model response require separate verification.

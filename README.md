@@ -1,106 +1,33 @@
 # Idea-to-App Agent
 
-Turn a rough startup thought into a sharper product concept, realistic MVP scope, recommended stack, build roadmap, and launch-ready homepage copy.
+**If a feature costs two days, which two days will you give up?** Turn a rough idea into a first release, change the estimates and see when you could put it in front of a user.
 
-## Why this project is worth showing off
+[![A photographer’s quoting app scoped to five build days, with a pilot on day seven](docs/images/brief.jpg)](https://amit-dommeti.github.io/idea-to-app-agent/)
 
-This is a strong first portfolio project because it demonstrates more than a prompt box. It shows product thinking, structured AI output, modern front-end design, and a clear path from idea to launch.
+**[Try the interactive demo](https://amit-dommeti.github.io/idea-to-app-agent/)** · [Run locally](docs/SETUP.md) · [Product decisions](docs/SHOWCASE.md) · [Scheduling logic](public/plan.js) · [Tests](tests/planner.test.js)
 
-What it generates:
+## Try one tradeoff
 
-- refined product summary
-- target user
-- why-now angle
-- MVP feature list
-- recommended tech stack
-- 7-day build plan
-- landing page headline
-- call to action
+Open the [demo](https://amit-dommeti.github.io/idea-to-app-agent/) or run `npm start` with Node 22 or newer and open [the planner](http://127.0.0.1:3000). The built-in example requires no install, account or key.
 
-## Demo
+1. A photographer wants quotes, calendars and deposits. The first release budgets five days for pricing and sharing proposals. Day one checks the assumption and day seven tests the result.
+2. Select **Collect a deposit**. The pilot slips to day nine. The planner offers two cuts that preserve the rate card and calculator. Uncheck **Share a proposal** to get back to day seven.
+3. **Export brief** downloads a Markdown file with the selected scope, deferred work, revised schedule and proposed pilot. The two versions fit the same budget. Which one still lets the photographer test a quote with a client?
 
-Add these once you publish:
+## Why I built it this way
 
-- Live app: [idea-to-app-agent.vercel.app](https://idea-to-app-agent.vercel.app)
-- Demo video: `coming soon`
-- Screenshot: add `/docs/screenshot.png`
+The first version produced a list of features, a suggested stack and a week of tasks. The list and calendar could disagree. I wanted a founder to see the cost of changing their mind before writing code.
 
-## Built with
+| Decision | Reason | Limitation |
+| --- | --- | --- |
+| Ask a model for a ranked shortlist and a pilot | A first draft gives the builder something concrete to challenge. | Effort and targets are hypotheses. A model cannot validate demand. |
+| Calculate the calendar locally | Every edit updates the same plan that gets exported. | One builder, whole days and no parallel work. Dependencies still need human review. |
+| Show the overrun | A deadline can move, but a feature should never disappear without the builder seeing it. | Suggestions protect the first two ranked features. Only the builder can judge whether that ranking is right. |
 
-- HTML
-- CSS
-- Vanilla JavaScript
-- Node.js
-- OpenAI Responses API
-- Structured Outputs
-- Vercel-ready deployment config
+## Under the hood
 
-## Product thinking
+The [local server](server.js) and hosted [API handler](api/generate.js) share one [generation contract](lib/generate.js). OpenAI returns structured suggestions. The browser runs the sizing rules and exports the reviewed brief without another model call. The hand-written [example](public/example.js) uses those same rules.
 
-The core idea behind this app is simple: beginner founders and builders often have vague ideas, but not clear next steps. This tool compresses the messy early stage into something more actionable and easier to build.
+Run `npm test` for deterministic checks across all 1,024 combinations of sample selection and effort, invalid inputs, malformed model output and Markdown export. These tests use a stub provider. They cover the planning mechanics, leaving the quality of live recommendations as a separate evaluation.
 
-## Local development
-
-1. Install Node.js 20+
-2. Run `npm install`
-3. Copy `.env.example` to `.env`
-4. Add `OPENAI_API_KEY`
-5. Run `npm run dev`
-6. Open [http://localhost:3000](http://localhost:3000)
-
-Detailed setup guide:
-
-- [docs/SETUP.md](docs/SETUP.md)
-
-## Deployment
-
-The project is ready for Vercel once the repo is pushed to GitHub.
-
-Deployment steps:
-
-- [docs/DEPLOY.md](docs/DEPLOY.md)
-- [docs/GITHUB.md](docs/GITHUB.md)
-
-## Project structure
-
-```text
-.
-├── api/
-│   └── generate.js
-├── docs/
-│   ├── DEPLOY.md
-│   ├── SETUP.md
-│   └── SHOWCASE.md
-├── public/
-│   ├── app.js
-│   ├── index.html
-│   └── styles.css
-├── server.js
-├── package.json
-└── vercel.json
-```
-
-## What I learned building this
-
-- how to turn one strong AI workflow into a usable product
-- how to design for clarity instead of feature bloat
-- how to use JSON schema output so the UI stays predictable
-- how to make a small app feel polished with typography, spacing, and motion
-
-## Next improvements
-
-- copy buttons for every generated section
-- saved history
-- multiple output modes like founder, developer, and investor
-- follow-up refinement chat
-- export to Markdown or Notion
-
-## Notes
-
-- `.env` is ignored and should never be committed
-- if you exposed an API key during setup, rotate it before publishing
-- API billing for OpenAI Platform is separate from ChatGPT Plus or Pro
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+[Enable generation](docs/SETUP.md#optional-generation) · [Deployment boundaries](docs/DEPLOY.md) · [Contribution guide](docs/GITHUB.md) · [MIT license](LICENSE)

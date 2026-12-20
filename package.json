@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "node server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test",
+    "build:demo": "node scripts/build-demo.js"
   },
   "dependencies": {
     "openai": "^5.0.0"
