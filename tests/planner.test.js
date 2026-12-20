@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generate } from '../lib/generate.js';
 import { example } from '../public/example.js';
-import { deferrals, validPlan, markdown, schedule, shortlist, status } from '../public/plan.js';
+import { deferrals, previewCut, validPlan, markdown, schedule, shortlist, status } from '../public/plan.js';
 
 test('the sample fits five build days and preserves its source', () => {
   const items = shortlist(example.mvpFeatures);
@@ -84,14 +84,14 @@ test('offer two ways to keep the pilot without cutting the quote calculator', ()
   assert.deepEqual(deferrals(items), []);
   items[3].selected = true;
   assert.deepEqual(deferrals(items), [
-    {names:['Collect a deposit'],days:2},
-    {names:['Share a proposal'],days:2}
+    {indices:[3],names:['Collect a deposit'],days:2},
+    {indices:[2],names:['Share a proposal'],days:2}
   ]);
   assert.equal(items[3].selected, true);
   items[4].selected = true;
   assert.deepEqual(deferrals(items), [
-    {names:['Sync a calendar','Collect a deposit'],days:5},
-    {names:['Sync a calendar','Share a proposal'],days:5}
+    {indices:[4,3],names:['Sync a calendar','Collect a deposit'],days:5},
+    {indices:[4,2],names:['Sync a calendar','Share a proposal'],days:5}
   ]);
   items[0].days = items[1].days = 3;
   assert.deepEqual(deferrals(items), []);
@@ -118,4 +118,47 @@ test('suggestions fit the budget, preserve priorities and never cut redundant wo
       assert.ok(cuts.every(f => option.days - f.days < gap));
     }
   }
+});
+
+test('apply either cut and undo to the original day nine plan', () => {
+  const items = shortlist(example.mvpFeatures);
+  items[3].selected = true;
+  const original = structuredClone(items);
+  const choices = deferrals(items).map(option => previewCut(items,option));
+  assert.match(choices[0].impact,/payment intent/);
+  assert.match(choices[1].impact,/by hand/);
+  for (const choice of choices) {
+    assert.equal(schedule(choice.next).days.length,7);
+    assert.equal(schedule(choice.previous).days.length,9);
+    assert.deepEqual(choice.previous,original);
+    assert.equal(choice.next[1].selected,true);
+    assert.notEqual(choice.next[2].selected,choice.next[3].selected);
+    const brief = markdown(example,choice.next,'Sample brief',choice);
+    assert.ok(brief.includes(choice.impact));
+    assert.ok(brief.includes('7. Test with users'));
+    assert.ok(!markdown(example,choice.previous,'Sample brief').includes('## Scope decision'));
+    choice.next[1].days = 3;
+    assert.deepEqual(choice.previous,original);
+  }
+  assert.deepEqual(items,original);
+});
+
+test('a cut targets one ranked item even when the provider repeats a title', () => {
+  const items = [1,2,2,2].map(days => ({name:'Same title',days,selected:true}));
+  const option = previewCut(items,deferrals(items)[0]);
+  assert.deepEqual(option.next.map(f => f.selected),[true,true,true,false]);
+  assert.equal(option.impact,'');
+});
+
+test('multiple cuts apply together and warn if a pilot prerequisite was manually dropped', () => {
+  const items = shortlist(example.mvpFeatures);
+  items.forEach(f => f.selected = true);
+  const cut = previewCut(items,deferrals(items)[0]);
+  assert.equal(cut.days,5);
+  assert.deepEqual(cut.next.map(f => f.selected),[true,true,true,false,false]);
+  assert.match(cut.impact,/availability/);
+  assert.match(cut.impact,/payment intent/);
+  items[1].selected = false;
+  const incomplete = previewCut(items,deferrals(items)[0]);
+  assert.match(incomplete.impact,/Restore the rate card/);
 });

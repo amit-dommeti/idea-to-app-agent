@@ -4,15 +4,19 @@
 
 [![A photographer’s quoting app scoped to five build days, with a pilot on day seven](docs/images/brief.jpg)](https://amit-dommeti.github.io/idea-to-app-agent/)
 
-**[Try the interactive demo](https://amit-dommeti.github.io/idea-to-app-agent/)** · [Run locally](docs/SETUP.md) · [Product decisions](docs/SHOWCASE.md) · [Scheduling logic](public/plan.js) · [Tests](tests/planner.test.js)
+**[Try the two-day tradeoff](https://amit-dommeti.github.io/idea-to-app-agent/?tour=1)** · [Run locally](docs/SETUP.md) · [Product decisions](docs/SHOWCASE.md) · [Scheduling logic](public/plan.js) · [Tests](tests/planner.test.js)
 
-## Try one tradeoff
+## Which feature would you cut?
 
-Open the [demo](https://amit-dommeti.github.io/idea-to-app-agent/) or run `npm start` with Node 22 or newer and open [the planner](http://127.0.0.1:3000). The built-in example requires no install, account or key.
+A photographer wants to calculate a quote, share a proposal and collect a deposit. Together those features and a rate card push the pilot from day seven to day nine. [Open that decision](https://amit-dommeti.github.io/idea-to-app-agent/?tour=1) with no account, install or key.
 
-1. A photographer wants quotes, calendars and deposits. The first release budgets five days for pricing and sharing proposals. Day one checks the assumption and day seven tests the result.
-2. Select **Collect a deposit**. The pilot slips to day nine. The planner offers two cuts that preserve the rate card and calculator. Uncheck **Share a proposal** to get back to day seven.
-3. **Export brief** downloads a Markdown file with the selected scope, deferred work, revised schedule and proposed pilot. The two versions fit the same budget. Which one still lets the photographer test a quote with a client?
+1. Choose **Defer proposal sharing**. The pilot returns to day seven. The photographer can try a mock deposit, but must hand off the quote manually.
+2. Select **Undo**, then **Defer deposits**. The same deadline now buys a test of quote speed and PDF delivery. Payment intent remains an open question.
+3. **Export brief** saves the selected scope, deferred work, revised timeline and pilot implications as Markdown.
+
+[![The same two days can buy a mock payment test or a proposal delivery test. The sample offers both cuts before making a change.](docs/images/scope-cuts.jpg)](https://amit-dommeti.github.io/idea-to-app-agent/?tour=1)
+
+To start with the original five-day scope, open the [baseline](https://amit-dommeti.github.io/idea-to-app-agent/). To try your own ideas, run `npm start` with Node 22 or newer and follow the [generation setup](docs/SETUP.md#optional-generation).
 
 ## Why I built it this way
 
@@ -22,7 +26,7 @@ The first version produced a list of features, a suggested stack and a week of t
 | --- | --- | --- |
 | Ask a model for a ranked shortlist and a pilot | A first draft gives the builder something concrete to challenge. | Effort and targets are hypotheses. A model cannot validate demand. |
 | Calculate the calendar locally | Every edit updates the same plan that gets exported. | One builder, whole days and no parallel work. Dependencies still need human review. |
-| Show the overrun | A deadline can move, but a feature should never disappear without the builder seeing it. | Suggestions protect the first two ranked features. Only the builder can judge whether that ranking is right. |
+| Make each cut reversible | A founder can compare two plausible pilots before committing to a scope. | Suggestions protect the first two ranked features. Pilot explanations are hand-written for the sample. |
 
 ## Under the hood
 

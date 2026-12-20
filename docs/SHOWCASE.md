@@ -20,13 +20,23 @@ The revised rule protects the first two ranked features when suggesting cuts. It
 
 ## Two ways to spend the same week
 
+[Try both versions in the demo](https://amit-dommeti.github.io/idea-to-app-agent/?tour=1).
+
 | Build days | Pricing pilot | Payment pilot |
 | --- | --- | --- |
 | 2 | Save a rate card | Save a rate card |
 | 3–4 | Calculate a quote | Calculate a quote |
 | 5–6 | Share a proposal | Collect a deposit |
 
-Both plans fit the calendar. The second removes sharing, so the builder would need a manual handoff or a different experiment. Choosing features does not automatically rewrite the pilot or prove that the selected features work together. That is the next product problem worth testing.
+Both plans fit the calendar. The pricing pilot measures how quickly someone gets a quote ready for a client. The payment pilot needs a manual handoff. Timing the full handoff would confound the pricing test, so the sample recommends timing the pricing step separately.
+
+## From advice to action
+
+A recommendation still asked the builder to hunt down each checkbox and remember which estimates to restore. The next iteration makes each recommended cut a button. Its label shows the time recovered. The built-in example previews a consequence before the click, and the exported brief records it afterward.
+
+**Undo** restores the exact feature selections and estimates before the cut. It lasts until the next edit. Reverting a stale snapshot could erase later decisions, so the app clears it after a manual change, reset or new brief.
+
+Model-generated plans get the same calendar, reversible cuts and export. The pilot notes are specific to the photography example. The planner does not attempt to infer dependencies for an unfamiliar product. It matches cuts by ranked position because two generated items can have the same name.
 
 ## How I would evaluate it
 

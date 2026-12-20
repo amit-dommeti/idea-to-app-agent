@@ -12,6 +12,7 @@ Open [127.0.0.1 on port 3000](http://127.0.0.1:3000). The sample and tests use b
 ## Explore the sample
 
 - Select a feature to include it. Clear the selection to defer it. Change an estimate using the menu beside the feature.
+- If the pilot slips, choose a suggested cut to apply it. **Undo** restores the original selection and estimates until your next edit. In the static [guided example](https://amit-dommeti.github.io/idea-to-app-agent/?tour=1), deposits are already included.
 - Open **Daily plan** to inspect how the change affects dates. Hovering over a day in the strip shows its task.
 - **Export brief** saves the displayed plan to a Markdown file. Changes to the idea field affect the brief only after generation succeeds.
 - **Reset sample** restores the original scenario. Resetting or reloading discards the current edits.
