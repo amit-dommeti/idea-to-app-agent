@@ -4,7 +4,7 @@
 
 [![A photographer’s quoting app scoped to five build days, with a pilot on day seven](docs/images/brief.jpg)](https://amit-dommeti.github.io/idea-to-app-agent/)
 
-**[Try the two-day tradeoff](https://amit-dommeti.github.io/idea-to-app-agent/?tour=1)** · [Run locally](docs/SETUP.md) · [Product decisions](docs/SHOWCASE.md) · [Scheduling logic](public/plan.js) · [Tests](tests/planner.test.js) · [Changelog](CHANGELOG.md)
+**[Try the two-day tradeoff](https://amit-dommeti.github.io/idea-to-app-agent/?tour=1)** · [Run locally](docs/SETUP.md) · [Product decisions](docs/SHOWCASE.md) · [Scheduling logic](public/plan.js) · [Tests](tests/planner.test.js) · [Architecture](docs/architecture.md) · [Changelog](CHANGELOG.md)
 
 ## Which feature would you cut?
 
