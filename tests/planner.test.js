@@ -162,3 +162,22 @@ test('multiple cuts apply together and warn if a pilot prerequisite was manually
   const incomplete = previewCut(items,deferrals(items)[0]);
   assert.match(incomplete.impact,/Restore the rate card/);
 });
+
+test('the sample describes a pricing-only pilot when both delivery features are out of scope', () => {
+  const items = shortlist(example.mvpFeatures);
+  items[0].days = 3;
+  items[3].selected = true;
+  const combined = previewCut(items, deferrals(items)[0]);
+  assert.deepEqual(combined.next.map(f => f.selected), [true,true,false,false,false]);
+  assert.match(combined.impact, /quote speed and accuracy/);
+  assert.doesNotMatch(combined.impact, /mock deposit|PDF delivery/);
+  assert.ok(markdown(example, combined.next, 'Sample brief', combined).includes(combined.impact));
+
+  items[3].selected = false;
+  const proposalOnly = previewCut(items, deferrals(items)[0]);
+  assert.equal(proposalOnly.impact, combined.impact);
+
+  items[2].selected = false;
+  items[3].selected = true;
+  assert.equal(previewCut(items, deferrals(items)[0]).impact, combined.impact);
+});

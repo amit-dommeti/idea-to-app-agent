@@ -53,10 +53,16 @@ export function previewCut(items, option) {
   const next = items.map((f,i) => option.indices.includes(i) ? {...f, selected:false} : {...f});
   const cuts = option.indices.map(i => items[i]);
   const title = cuts.map(f => f.short || '“' + f.name + '”').join(' + ');
-  let impact = cuts.map(f => f.impact).filter(Boolean).join(' ');
-  if (impact && next.slice(0,2).some(f => !f.selected)) {
-    impact = 'Restore the rate card and calculator before testing automated pricing.';
+  // In the photography example, each of these cuts assumes the other feature stays.
+  const isDeliveryOrPayment = f => f.short === 'proposal sharing' || f.short === 'deposits';
+  const pricingOnly = cuts.some(isDeliveryOrPayment) && !next.some(f => f.selected && isDeliveryOrPayment(f));
+  const notes = cuts.filter(f => !pricingOnly || !isDeliveryOrPayment(f)).map(f => f.impact).filter(Boolean);
+  if (pricingOnly) {
+    notes.push('Test quote speed and accuracy. Leave proposal delivery and payments for a later pilot.');
   }
+  const impact = notes.length && next.slice(0,2).some(f => !f.selected)
+    ? 'Restore the rate card and calculator before testing automated pricing.'
+    : notes.join(' ');
   return {previous, next, title, impact, days:option.days};
 }
 

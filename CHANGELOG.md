@@ -1,5 +1,9 @@
 # Idea-to-App Agent changelog
 
+## 2026-12-27
+
+- Fixed the [photography example](https://amit-dommeti.github.io/idea-to-app-agent/?tour=1) when proposal sharing and deposits both move out of scope. Set **Save a rate card** to three days and accept the suggested cut. The planner and exported brief now describe a pilot focused on quote speed and accuracy.
+
 ## 2026-12-20
 
 - **Test the launch decision.** Added a mock pilot with five editable attempts. Change the third attempt from 4 minutes 59 seconds to 5 minutes and see why the recommendation changes. Export the fictional results with the plan. [Screenshot](docs/images/pilot-revise.jpg) · [Open demo](https://amit-dommeti.github.io/idea-to-app-agent/)
